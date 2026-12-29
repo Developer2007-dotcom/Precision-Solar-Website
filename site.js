@@ -1,0 +1,5 @@
+const menu=document.querySelector('.menu');
+const links=document.querySelector('.links');
+if(menu&&links){menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));}
+const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+const form=document.getElementById('enquiry-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),subject=encodeURIComponent('Website enquiry: '+(d.get('service')||'Project')),body=encodeURIComponent(`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\n\nProject details:\n${d.get('message')}`);location.href=`mailto:enquiry@precisionmep.in?subject=${subject}&body=${body}`});
